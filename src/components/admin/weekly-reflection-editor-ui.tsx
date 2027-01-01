@@ -110,7 +110,7 @@ export function WeeklyReflectionTextField({ defaultValue }: { defaultValue: stri
             event.preventDefault();
             toggleBold();
           }
-        }
+        }}
         maxLength={600}
         name="reflection_text"
         placeholder="Skriv en kort refleksion eller et citat"
