@@ -1771,7 +1771,7 @@ export default async function Home({ searchParams }: HomeProps) {
                 />
               </div>
             )}
-            <div className="mx-auto max-w-[540px]">
+            <div className="mx-auto max-w-[540px] text-center">
               <h2 className="text-sm font-bold text-[#7A4EAB]" id="ugens-refleksion-titel">
                 {weeklyReflection.title}
               </h2>
