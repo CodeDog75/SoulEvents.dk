@@ -1772,7 +1772,7 @@ export default async function Home({ searchParams }: HomeProps) {
               </div>
             )}
             <div className="mx-auto max-w-[540px] text-center">
-              <h2 className="text-sm font-bold text-[#7A4EAB]" id="ugens-refleksion-titel">
+              <h2 className="font-serif text-2xl font-bold leading-tight text-[#7A4EAB] sm:text-3xl" id="ugens-refleksion-titel">
                 {weeklyReflection.title}
               </h2>
               <blockquote className="mt-3 whitespace-pre-wrap [overflow-wrap:anywhere] font-serif text-base leading-snug text-[#2F2633] sm:text-lg">
