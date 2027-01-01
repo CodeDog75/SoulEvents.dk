@@ -1752,48 +1752,37 @@ export default async function Home({ searchParams }: HomeProps) {
 
       {weeklyReflection && (
         <section
-          aria-label={weeklyReflection.title}
-          className="soulevents-fade-in scroll-mt-24 bg-[#FAF6EF] px-5 py-14 sm:px-8 sm:py-16 lg:scroll-mt-28 lg:py-20"
+          aria-labelledby="ugens-refleksion-titel"
+          className="soulevents-fade-in scroll-mt-24 bg-[#FAF6EF] px-5 py-8 sm:px-8 sm:py-12 lg:scroll-mt-28"
           id="ugens-refleksion"
         >
-          <div className="mx-auto max-w-[1200px]">
-            <figure
-              className="relative overflow-hidden rounded-[30px] border border-white/75 px-7 py-12 shadow-[0_24px_70px_rgba(47,38,51,0.10)] sm:px-12 sm:py-16 lg:px-16 lg:py-20"
-              style={{ background: weeklyReflectionBackground(weeklyReflection.backgroundColor) }}
-            >
-              <div className="pointer-events-none absolute -right-8 -top-10 hidden size-40 rounded-full border border-white/65 bg-white/20 sm:block" />
-              <div className="pointer-events-none absolute bottom-8 right-8 hidden font-serif text-[11rem] leading-none text-white/30 sm:block">
-                &rdquo;
+          <article
+            className="mx-auto max-w-[740px] rounded-[24px] border border-white/75 px-5 py-6 shadow-[0_12px_36px_rgba(47,38,51,0.07)] sm:px-10 sm:py-8"
+            style={{ background: weeklyReflectionBackground(weeklyReflection.backgroundColor) }}
+          >
+            {weeklyReflection.imageUrl && (
+              <div className="relative mx-auto mb-6 aspect-video w-full max-w-[440px] overflow-hidden rounded-[16px] bg-white/45">
+                <Image
+                  alt={weeklyReflection.imageAltText}
+                  className="object-cover object-[center_65%]"
+                  fill
+                  sizes="(min-width: 520px) 440px, calc(100vw - 80px)"
+                  src={weeklyReflection.imageUrl}
+                />
               </div>
-              <div className={"relative mx-auto grid gap-8 " + (weeklyReflection.imageUrl ? "max-w-[980px] lg:grid-cols-[1fr_minmax(280px,38%)] lg:items-center" : "max-w-[760px]")}>
-                {weeklyReflection.imageUrl && (
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-white/45 shadow-soft lg:order-2">
-                    <Image
-                      alt={weeklyReflection.imageAltText}
-                      className="object-cover"
-                      fill
-                      sizes="(min-width: 1024px) 372px, 100vw"
-                      src={weeklyReflection.imageUrl}
-                    />
-                  </div>
-                )}
-                <div>
-                  <figcaption className="inline-flex items-center rounded-full bg-white/82 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#7A4EAB] shadow-soft">
-                    🌿 {weeklyReflection.title}
-                  </figcaption>
-                  <blockquote className="mt-6 whitespace-pre-wrap [overflow-wrap:anywhere] font-serif text-3xl font-medium leading-[1.18] text-[#2F2633] sm:text-4xl sm:leading-[1.2]">
-                    <ReflectionText text={weeklyReflection.reflectionText} />
-                  </blockquote>
-                  {weeklyReflection.author && (
-                    <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-[#2F2633]/58">- {weeklyReflection.author}</p>
-                  )}
-                  <p className="mt-10 inline-flex border-t border-[#2F2633]/12 pt-5 text-sm font-semibold text-[#4B5645]">
-                    Tag et øjeblik med dig selv.
-                  </p>
-                </div>
-              </div>
-            </figure>
-          </div>
+            )}
+            <div className="mx-auto max-w-[540px]">
+              <h2 className="text-sm font-bold text-[#7A4EAB]" id="ugens-refleksion-titel">
+                {weeklyReflection.title}
+              </h2>
+              <blockquote className="mt-3 whitespace-pre-wrap [overflow-wrap:anywhere] font-serif text-base leading-snug text-[#2F2633] sm:text-lg">
+                <ReflectionText text={weeklyReflection.reflectionText} />
+              </blockquote>
+              {weeklyReflection.author && (
+                <p className="mt-4 text-xs font-medium text-[#2F2633]/70">{weeklyReflection.author}</p>
+              )}
+            </div>
+          </article>
         </section>
       )}
 
