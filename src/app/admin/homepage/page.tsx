@@ -397,7 +397,7 @@ function WeeklyReflectionForm({ reflection }: { reflection?: WeeklyReflection })
               <textarea
                 className="min-h-44 w-full rounded-md border border-midnight/15 px-3 py-3 text-lg leading-8 outline-none transition focus:border-sage-700"
                 defaultValue={reflection?.reflection_text ?? ""}
-                maxLength={600}
+                maxLength={5000}
                 name="reflection_text"
                 placeholder="Skriv en kort refleksion eller et citat"
                 required
