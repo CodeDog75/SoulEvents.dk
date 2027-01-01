@@ -11,6 +11,7 @@ import {
 } from "@/app/admin/homepage/actions";
 import { HomepageImageUploadPreview } from "@/components/admin/homepage-image-upload-preview";
 import {
+  WeeklyReflectionTextField,
   WeeklyReflectionBackgroundFields,
   WeeklyReflectionLivePreview,
   WeeklyReflectionStatusSwitch,
@@ -392,17 +393,7 @@ function WeeklyReflectionForm({ reflection }: { reflection?: WeeklyReflection })
                 name="title"
               />
             </label>
-            <label className="grid gap-2 text-sm font-medium text-ink/72">
-              Refleksionstekst
-              <textarea
-                className="min-h-44 w-full rounded-md border border-midnight/15 px-3 py-3 text-lg leading-8 outline-none transition focus:border-sage-700"
-                defaultValue={reflection?.reflection_text ?? ""}
-                maxLength={600}
-                name="reflection_text"
-                placeholder="Skriv en kort refleksion eller et citat"
-                required
-              />
-            </label>
+            <WeeklyReflectionTextField defaultValue={reflection?.reflection_text ?? ""} />
             <label className="grid gap-2 text-sm font-medium text-ink/72">
               Forfatter (valgfri)
               <input

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ReflectionText } from "@/components/reflection-text";
 import type { Metadata } from "next";
 import {
   CalendarDays,
@@ -1780,8 +1781,8 @@ export default async function Home({ searchParams }: HomeProps) {
                   <figcaption className="inline-flex items-center rounded-full bg-white/82 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#7A4EAB] shadow-soft">
                     🌿 {weeklyReflection.title}
                   </figcaption>
-                  <blockquote className="mt-6 whitespace-pre-line font-serif text-3xl font-medium leading-[1.18] text-[#2F2633] sm:text-4xl sm:leading-[1.2]">
-                    {weeklyReflection.reflectionText}
+                  <blockquote className="mt-6 whitespace-pre-wrap [overflow-wrap:anywhere] font-serif text-3xl font-medium leading-[1.18] text-[#2F2633] sm:text-4xl sm:leading-[1.2]">
+                    <ReflectionText text={weeklyReflection.reflectionText} />
                   </blockquote>
                   {weeklyReflection.author && (
                     <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-[#2F2633]/58">- {weeklyReflection.author}</p>
