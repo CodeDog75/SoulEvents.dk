@@ -1,7 +1,8 @@
 "use client";
 
-import { type ChangeEvent, useEffect, useMemo, useState } from "react";
+import { type ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { ReflectionText } from "@/components/reflection-text";
 import { Save } from "lucide-react";
 
 type WeeklyReflectionBackgroundFieldsProps = {
@@ -57,6 +58,67 @@ function getFormPreviewState(form: HTMLFormElement, fallback: PreviewState): Pre
     reflectionText: String(formData.get("reflection_text") || ""),
     title: String(formData.get("title") || "Ugens refleksion"),
   };
+}
+
+export function WeeklyReflectionTextField({ defaultValue }: { defaultValue: string }) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  const [hint, setHint] = useState("");
+
+  function toggleBold() {
+    const field = ref.current;
+    if (!field) return;
+    field.focus();
+    const { selectionStart: start, selectionEnd: end, value } = field;
+    const selected = value.slice(start, end);
+    if (!selected.trim()) {
+      setHint("Markér først den tekst, du vil gøre fed.");
+      return;
+    }
+    const wrapped = selected.length > 4 && selected.startsWith("**") && selected.endsWith("**");
+    const surrounded = start >= 2 && value.slice(start - 2, start) === "**" && value.slice(end, end + 2) === "**";
+    if (wrapped) {
+      field.setRangeText(selected.slice(2, -2), start, end, "select");
+    } else if (surrounded) {
+      field.setRangeText(selected, start - 2, end + 2, "select");
+    } else {
+      if (value.length + 4 > field.maxLength) {
+        setHint("Fed skrift kræver fire ledige tegn. Forkort teksten lidt.");
+        return;
+      }
+      field.setRangeText("**" + selected + "**", start, end);
+      field.setSelectionRange(start + 2, end + 2);
+    }
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  return (
+    <div className="grid gap-2 text-sm font-medium text-ink/72">
+      <label htmlFor="reflection-text">Refleksionstekst</label>
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" className="rounded-md border border-midnight/15 px-3 py-1 font-bold hover:bg-black/5"
+          onMouseDown={(event) => event.preventDefault()} onClick={toggleBold}>Fed</button>
+        <span>Markér tekst og klik på Fed (⌘/Ctrl+B). Tryk Enter to gange for en tom linje.</span>
+      </div>
+      <textarea
+        className="min-h-44 w-full rounded-md border border-midnight/15 px-3 py-3 text-lg leading-8 outline-none transition focus:border-sage-700"
+        id="reflection-text"
+        ref={ref}
+        defaultValue={defaultValue}
+        onInput={() => setHint("")}
+        onKeyDown={(event) => {
+          if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "b") {
+            event.preventDefault();
+            toggleBold();
+          }
+        }
+        maxLength={600}
+        name="reflection_text"
+        placeholder="Skriv en kort refleksion eller et citat"
+        required
+      />
+      {hint && <span role="status">{hint}</span>}
+    </div>
+  );
 }
 
 export function WeeklyReflectionBackgroundFields({ currentBackground, gradientOptions, usesGradient }: WeeklyReflectionBackgroundFieldsProps) {
@@ -181,7 +243,7 @@ export function WeeklyReflectionLivePreview({
           🌿 {preview.title || "Ugens refleksion"}
         </p>
         {preview.reflectionText.trim() ? (
-          <p className="mt-5 whitespace-pre-line font-serif text-xl font-medium leading-snug text-[#2F2633]">{preview.reflectionText.trim()}</p>
+          <p className="mt-5 whitespace-pre-wrap [overflow-wrap:anywhere] font-serif text-xl font-medium leading-snug text-[#2F2633]"><ReflectionText text={preview.reflectionText.trim()} /></p>
         ) : (
           <p className="mt-5 font-serif text-xl font-medium leading-snug text-[#2F2633]/45">Din refleksion vises her...</p>
         )}
